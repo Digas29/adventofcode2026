@@ -1,4 +1,6 @@
 import sys
+from collections import Counter
+from math import prod
 from pathlib import Path
 
 # python dayXX/solution.py [example.txt]  — defaults to input.txt
@@ -6,39 +8,21 @@ path = Path(__file__).parent / (sys.argv[1] if len(sys.argv) > 1 else "input.txt
 data = path.read_text().strip()
 
 
-def count_ids(lines: list):
-    counts = {}
-    for line in lines:
-        value = int(line)
-        if value in counts:
-            counts[value] += 1
-        else:
-            counts[value] = 1
-    return counts
+def ranked(data: str) -> list[int]:
+    """IDs from most to least common."""
+    return [id_ for id_, _ in Counter(map(int, data.split())).most_common()]
 
 
 def part1(data: str):
-    lines = data.splitlines()
-    counts = count_ids(lines)
-
-    sorted_by_values = sorted(counts.items(), key=lambda item: item[1], reverse=True)
-    total = 1
-    for item in sorted_by_values[:3]:
-        total *= item[0]
-    return total
+    return prod(ranked(data)[:3])
 
 
 def part2(data: str):
-    lines = data.splitlines()
-    counts = count_ids(lines)
-
-    sorted_by_values = sorted(counts.items(), key=lambda item: item[1])
-    total = 1
-    for item in sorted_by_values[:3]:
-        total *= item[0]
-    return total
+    return prod(ranked(data)[-3:])
 
 
 if __name__ == "__main__":
+    example = "57 57 55 57 76 78 57 45 43 78 43 76 43 78 57 45 57 76 43 43 76"
+    assert part1(example) == 186276 and part2(example) == 193050
     print("Part 1:", part1(data))
     print("Part 2:", part2(data))
