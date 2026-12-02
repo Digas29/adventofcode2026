@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Advent of Code: session cookie + personal puzzle inputs (AoC asks not to share them)
+.session
+input.txt
+puzzle.md
